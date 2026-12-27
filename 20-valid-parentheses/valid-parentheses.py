@@ -1,17 +1,17 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        map_s = {")": "(", "}": "{", "]": "["}
-        stack = []
+        mapping = {')' : '(', '}' : '{', ']' : '['}
+        arr = []
 
         for i in s:
-            if i in map_s.values():
-                stack.append(i)
-            elif i in map_s.keys():
-                if stack and stack[-1] == map_s[i]:
-                    stack.pop()
+            if i in '({[':
+                arr.append(i)
+            elif i in mapping:
+                if len(arr) == 0:
+                    return False
+                elif arr[-1] == mapping[i]:
+                    arr.pop()
                 else:
                     return False
-            else:
-                return False
 
-        return not stack
+        return len(arr) == 0
